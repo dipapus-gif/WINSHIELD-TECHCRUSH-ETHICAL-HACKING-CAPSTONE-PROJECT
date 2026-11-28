@@ -43,11 +43,11 @@ export default function Sections() {
   return (
     <>
       <section className="sec" id="features">
-        <div className="sec__head"><p className="eyebrow">Capabilities</p>
+        <div className="sec__head" data-reveal><p className="eyebrow">Capabilities</p>
           <h2>Everything you need to spot, stop and recover</h2></div>
         <div className="cards">
           {features.map(([t, d], i) => (
-            <article className="card" key={t}>
+            <article className="card" key={t} data-reveal>
               <span className="card__n">{String(i + 1).padStart(2, '0')}</span>
               <h3>{t}</h3><p>{d}</p>
             </article>
@@ -56,32 +56,32 @@ export default function Sections() {
       </section>
 
       <section className="sec" id="how">
-        <div className="sec__head"><p className="eyebrow">How it works</p>
+        <div className="sec__head" data-reveal><p className="eyebrow">How it works</p>
           <h2>Four stages from first sign to verified recovery</h2></div>
-        <ol className="steps">
+        <ol className="steps" data-line data-reveal>
           {steps.map(([t, d], i) => (
-            <li key={t}><span className="steps__n">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+            <li key={t} data-reveal><span className="steps__n">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
           ))}
         </ol>
       </section>
 
       <section className="sec" id="detection">
-        <div className="sec__head"><p className="eyebrow">Transparent detection</p>
+        <div className="sec__head" data-reveal><p className="eyebrow">Transparent detection</p>
           <h2>No black box. These are the rules.</h2>
           <p className="sec__lead">Default thresholds, all adjustable in Settings. A score of 35 or more is Medium, 60 High and 85 Critical.</p></div>
         <div className="tablewrap">
           <table className="rules">
             <thead><tr><th>Rule</th><th>Fires when</th><th>Default</th></tr></thead>
-            <tbody>{rules.map(([a, b, c]) => <tr key={a}><td><code>{a}</code></td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+            <tbody>{rules.map(([a, b, c]) => <tr key={a} data-reveal><td><code>{a}</code></td><td>{b}</td><td>{c}</td></tr>)}</tbody>
           </table>
         </div>
       </section>
 
       <section className="sec" id="download">
-        <div className="sec__head"><p className="eyebrow">Get it</p>
+        <div className="sec__head" data-reveal><p className="eyebrow">Get it</p>
           <h2>Two editions, one idea</h2></div>
         <div className="editions">
-          <article className="ed ed--main">
+          <article className="ed ed--main" data-reveal>
             <h3>Windows app</h3>
             <p>A WPF desktop application on .NET 8 with a local SQLite database, light and dark themes, and on-device accounts with a recovery key.</p>
             <ul>
@@ -91,7 +91,7 @@ export default function Sections() {
             </ul>
             <a className="btn btn--flame ed__btn" href={REL} rel="noopener">Download from GitHub</a>
           </article>
-          <article className="ed">
+          <article className="ed" data-reveal>
             <h3>Browser edition</h3>
             <p>Runs the same detection rules in a simulated environment so you can see an attack detected in under a minute. Nothing leaves the page.</p>
             <a className="hero__sec" href="/app/">Open the live demo</a>
@@ -101,10 +101,10 @@ export default function Sections() {
       </section>
 
       <section className="sec" id="faq">
-        <div className="sec__head"><p className="eyebrow">Questions</p><h2>Straight answers, including the limits</h2></div>
+        <div className="sec__head" data-reveal><p className="eyebrow">Questions</p><h2>Straight answers, including the limits</h2></div>
         <div className="faq">
           {faqs.map(([q, a]) => (
-            <details key={q}><summary>{q}</summary><p>{a}</p></details>
+            <details key={q} data-reveal><summary>{q}</summary><p>{a}</p></details>
           ))}
         </div>
       </section>

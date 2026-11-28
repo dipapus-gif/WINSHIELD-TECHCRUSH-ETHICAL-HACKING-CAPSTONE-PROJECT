@@ -23,6 +23,11 @@ public partial class MainWindow : Window
         DataContext = shell;
         UserText.Text = username;
         UpdateThemeButton();
+        if (App.Animate)
+        {
+            Root.Opacity = 0;
+            Loaded += (_, _) => Root.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(500)));
+        }
         MouseWheel += (_, e) =>
         {
             if (Keyboard.Modifiers != ModifierKeys.Control) return;
@@ -43,6 +48,39 @@ public partial class MainWindow : Window
             var dur = TimeSpan.FromMilliseconds(420);
             move.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(26, 0, dur) { EasingFunction = ease });
             fe.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, dur));
+            Dispatcher.BeginInvoke(new Action(() => StaggerCards(fe)), System.Windows.Threading.DispatcherPriority.Loaded);
+        }
+    }
+
+    /// <summary>Cards and tiles rise in one after another.</summary>
+    private static void StaggerCards(DependencyObject root)
+    {
+        var cards = new List<Border>();
+        void Walk(DependencyObject d)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(d); i++)
+            {
+                var c = VisualTreeHelper.GetChild(d, i);
+                if (c is Border b && b.Effect is System.Windows.Media.Effects.DropShadowEffect) cards.Add(b);
+                Walk(c);
+            }
+        }
+        Walk(root);
+        for (int i = 0; i < cards.Count && i < 14; i++)
+        {
+            var b = cards[i];
+            var move = new TranslateTransform(0, 34);
+            b.RenderTransform = move;
+            b.Opacity = 0;
+            var begin = TimeSpan.FromMilliseconds(70 * i);
+            var dur = TimeSpan.FromMilliseconds(520);
+            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+            var fade = new DoubleAnimation(0, 1, dur) { BeginTime = begin, FillBehavior = FillBehavior.HoldEnd };
+            var rise = new DoubleAnimation(34, 0, dur) { BeginTime = begin, EasingFunction = ease, FillBehavior = FillBehavior.HoldEnd };
+            fade.Completed += (_, _) => { b.BeginAnimation(OpacityProperty, null); b.Opacity = 1; };
+            rise.Completed += (_, _) => { move.BeginAnimation(TranslateTransform.YProperty, null); move.Y = 0; };
+            b.BeginAnimation(OpacityProperty, fade);
+            move.BeginAnimation(TranslateTransform.YProperty, rise);
         }
     }
 

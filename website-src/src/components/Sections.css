@@ -46,8 +46,30 @@
 .foot nav { display: flex; gap: 20px; }
 .foot nav a { color: var(--ink-soft); } .foot nav a:hover { color: var(--flame); }
 
-/* scroll-in */
-.sec { animation: secin 0.9s var(--ease-out) both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
-@keyframes secin { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-@supports not (animation-timeline: view()) { .sec { animation: none; } }
-@media (prefers-reduced-motion: reduce) { .sec { animation: none; } }
+
+/* ---------- motion ---------- */
+[data-reveal] { opacity: 0; transform: translateY(30px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+tr[data-reveal] { transform: translateX(-24px); }
+tr[data-reveal].is-in { transform: none; }
+.steps[data-reveal] { opacity: 1; transform: none; }
+.steps[data-reveal] li { opacity: 0; transform: translateY(30px); }
+.steps.is-in li { opacity: 1; transform: none; }
+.steps { position: relative; }
+.steps::before { content: ""; position: absolute; left: 19px; right: 19px; top: 41px; height: 1px; background: linear-gradient(90deg, var(--flame), rgba(255,201,51,0.1)); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease-out) 0.3s; }
+.steps.is-in::before { transform: scaleX(1); }
+.steps li { z-index: 1; }
+
+.card, .steps li, .ed { overflow: hidden; }
+.card::before, .steps li::before, .ed::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(255, 201, 51, 0.18), transparent 70%);
+}
+.card:hover::before, .steps li:hover::before, .ed:hover::before { opacity: 1; }
+.steps::before { z-index: 0; }
+
+.progress { position: fixed; z-index: 60; inset: 0 0 auto; height: 3px; transform-origin: left; transform: scaleX(var(--progress, 0)); background: linear-gradient(90deg, var(--flame-lit), var(--flame)); box-shadow: 0 0 12px rgba(255, 201, 51, 0.7); }
+.nav { position: fixed !important; transition: background-color 0.4s, backdrop-filter 0.4s, padding 0.4s var(--ease-out); }
+.is-scrolled .nav { background: rgba(10, 9, 5, 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--hair-soft); padding-top: 10px; padding-bottom: 10px; }
+
+@media (prefers-reduced-motion: reduce) { [data-reveal], .steps li { opacity: 1 !important; transform: none !important; transition: none; } }

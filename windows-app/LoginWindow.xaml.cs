@@ -23,6 +23,15 @@ public partial class LoginWindow : Window
     {
         foreach (var p in new UIElement[] { SignInPanel, CreatePanel, ResetPanel, KeyPanel }) p.Visibility = Visibility.Collapsed;
         panel.Visibility = Visibility.Visible;
+        if (App.Animate)
+        {
+            var slide = new System.Windows.Media.TranslateTransform(0, 18);
+            panel.RenderTransform = slide;
+            var d = TimeSpan.FromMilliseconds(340);
+            panel.BeginAnimation(OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, d));
+            slide.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty,
+                new System.Windows.Media.Animation.DoubleAnimation(18, 0, d) { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut } });
+        }
         Subtitle.Text = subtitle;
         Msg.Text = "";
         Msg.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xF0, 0x60, 0x5F));
