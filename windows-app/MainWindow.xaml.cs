@@ -61,7 +61,7 @@ public partial class MainWindow : Window
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(d); i++)
             {
                 var c = VisualTreeHelper.GetChild(d, i);
-                if (c is Border b && b.Effect is System.Windows.Media.Effects.DropShadowEffect) cards.Add(b);
+                if (c is Border b && b.Tag is "card") cards.Add(b);
                 Walk(c);
             }
         }

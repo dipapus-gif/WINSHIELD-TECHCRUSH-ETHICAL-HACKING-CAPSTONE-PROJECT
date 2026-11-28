@@ -94,11 +94,7 @@
             <Setter Property="Padding" Value="18" />
             <Setter Property="BorderBrush" Value="{DynamicResource CardBorder}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Effect">
-                <Setter.Value>
-                    <DropShadowEffect BlurRadius="18" ShadowDepth="3" Direction="270" Opacity="0.16" Color="#000000" />
-                </Setter.Value>
-            </Setter>
+            <Setter Property="Tag" Value="card" />
         </Style>
 
         <!-- Coloured tiles: same card with a thick coloured top edge. -->
